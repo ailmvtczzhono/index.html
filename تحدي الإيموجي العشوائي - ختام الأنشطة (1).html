@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الإيموجي العشوائي | المؤسسة العامة للتدريب التقني والمهني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #00918A;
+      --teal-dark: #00726C;
+      --teal-light: #E6F4F3;
+      --navy: #0F2340;
+      --navy-light: #1B3760;
+      --gold: #C9A227;
+      --gold-light: #FDF8E7;
+      --bg: #F2F5F7;
+      --red: #D64545;
+      --red-dark: #B53232;
+      --red-light: #FDECEC;
+      --text-main: #2A3139;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+      --shadow-lg: 0 14px 36px rgba(15, 35, 64, 0.11);
+      --shadow-md: 0 6px 18px rgba(15, 35, 64, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 145, 138, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(201, 162, 39, 0.09) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* كانفاس الاحتفالات */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* الشريط العلوي الرسمي */
+    .top-header {
+      background: var(--white);
+      border-bottom: 3px solid var(--teal);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 145, 138, 0.25);
+    }
+
+    .brand-text h4 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-text span {
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 700;
+      display: block;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--bg);
+      border: 1px solid #DCE3EA;
+      color: var(--navy);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--teal-light);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* الحاوية الرئيسية */
+    .main-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 36px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--white);
+      width: 100%;
+      max-width: 740px;
+      padding: 32px 28px;
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+      border: 1px solid rgba(15, 35, 64, 0.06);
+      animation: cardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* شاشة البداية */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-light);
+      color: #8F6F0E;
+      border: 1px solid rgba(201, 162, 39, 0.38);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    h1.main-title {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .sub-desc {
+      color: var(--text-muted);
+      font-size: clamp(16px, 2.3vw, 19px);
+      font-weight: 600;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .gold-divider {
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto 24px;
+      border-radius: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: var(--bg);
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .info-box .num {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .info-box .lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* خيارات الإعدادات */
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .settings-row {
+      background: var(--bg);
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .settings-label strong {
+      display: block;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .settings-label small {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 54px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      transition: 0.3s;
+      border-radius: 30px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .slider {
+      background-color: var(--teal);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 16px 32px;
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: var(--white);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 145, 138, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 145, 138, 0.38);
+    }
+
+    .primary-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, var(--gold), #B08A17);
+      box-shadow: 0 8px 22px rgba(201, 162, 39, 0.35);
+      color: var(--navy);
+    }
+
+    .gold-btn:hover:not(:disabled) {
+      box-shadow: 0 12px 26px rgba(201, 162, 39, 0.45);
+    }
+
+    /* شاشة اللعب */
+    .game-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .score-pill {
+      background: var(--navy);
+      color: var(--white);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(15, 35, 64, 0.18);
+    }
+
+    .score-pill .star {
+      color: var(--gold);
+    }
+
+    /* شريط التقدم العام */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* صندوق الإيموجي العشوائي (Slot / Roulette) */
+    .spinner-card {
+      background: linear-gradient(145deg, var(--navy), var(--navy-light));
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 18px;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 10px 26px rgba(15, 35, 64, 0.22);
+      transition: all 0.35s ease;
+    }
+
+    .spinner-card.compact {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .spinner-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .spinner-card.compact .spinner-title {
+      display: none;
+    }
+
+    .emoji-window {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(201, 162, 39, 0.6);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.28);
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .spinner-card.compact .emoji-window {
+      width: 68px;
+      height: 68px;
+      margin: 0;
+      font-size: 38px;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .emoji-window.spinning {
+      animation: slotPulse 0.16s infinite alternate;
+      border-color: var(--teal);
+      background: rgba(0, 145, 138, 0.25);
+    }
+
+    .emoji-window.landed {
+      animation: emojiPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold);
+    }
+
+    @keyframes slotPulse {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.05); }
+    }
+
+    @keyframes emojiPop {
+      0% { transform: scale(0.6); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .landed-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spinner-card:not(.compact) .badges-row {
+      justify-content: center;
+    }
+
+    .cat-badge {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pts-badge {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .pts-badge.bonus {
+      background: linear-gradient(135deg, #FFD700, #F59E0B);
+      animation: pulseBadge 1.2s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* منطقة السؤال والخيارات */
+    .question-area {
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .timer-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 0.2s linear, background-color 0.3s ease;
+    }
+
+    .timer-pill {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--bg);
+      border: 1px solid #DCE3EA;
+      padding: 3px 10px;
+      border-radius: 8px;
+      min-width: 56px;
+    }
+
+    .timer-pill.danger {
+      color: var(--red);
+      background: var(--red-light);
+      border-color: var(--red);
+      animation: shakeSmall 0.6s infinite;
+    }
+
+    @keyframes shakeSmall {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .question-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.55;
+    }
+
+    /* شبكة الخيارات 2x2 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .opt-btn {
+      background: var(--white);
+      border: 2px solid #DCE3EA;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: clamp(16px, 2.3vw, 19px);
+      font-weight: 800;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(15, 35, 64, 0.04);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      transform: translateY(-2px);
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #CBD5E1;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) .opt-letter {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    .opt-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .opt-btn.correct-ans {
+      background: var(--teal) !important;
+      border-color: var(--teal-dark) !important;
+      color: var(--white) !important;
+      transform: scale(1.02);
+      box-shadow: 0 6px 18px rgba(0, 145, 138, 0.32);
+    }
+
+    .opt-btn.correct-ans .opt-letter {
+      background: rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      border-color: transparent;
+    }
+
+    .opt-btn.wrong-ans {
+      background: var(--red) !important;
+      border-color: var(--red-dark) !important;
+      color: var(--white) !important;
+      animation: wrongShake 0.38s ease;
+    }
+
+    .opt-btn.wrong-ans .opt-letter {
+      background: rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      border-color: transparent;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.45;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* صندوق النتيجة والمعلومة الإثرائية */
+    .feedback-panel {
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: right;
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--teal-light);
+      border: 1px solid rgba(0, 145, 138, 0.35);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--red-light);
+      border: 1px solid rgba(214, 69, 69, 0.35);
+    }
+
+    .fb-header {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .feedback-panel.is-correct .fb-header { color: var(--teal-dark); }
+    .feedback-panel.is-wrong .fb-header { color: var(--red-dark); }
+
+    .fb-fact {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* شاشة النهاية */
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--gold);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(15, 35, 64, 0.22);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .stat-box.teal .stat-val { color: var(--teal); }
+    .stat-box.gold .stat-val { color: #B08A17; }
+
+    .stat-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* قائمة مراجعة الأسئلة */
+    .review-box {
+      margin-top: 24px;
+      border-top: 2px solid #E2E8F0;
+      padding-top: 18px;
+      text-align: right;
+    }
+
+    .review-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+
+    .review-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 4px;
+    }
+
+    .review-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .review-list::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 10px;
+    }
+
+    .review-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-right: 5px solid var(--teal);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-item.wrong {
+      border-right-color: var(--red);
+      background: #FFF9F9;
+    }
+
+    .review-emoji {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .review-content {
+      flex: 1;
+    }
+
+    .review-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .review-ans {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .review-pts {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .review-pts.win {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
+    .review-pts.loss {
+      background: var(--red-light);
+      color: var(--red-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 16px;
+        border-radius: 20px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .spinner-card.compact {
+        flex-direction: column;
+        text-align: center;
+      }
+      .spinner-card.compact .badges-row {
+        justify-content: center;
+      }
+      .stat-val {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- الشريط العلوي -->
+  <header class="top-header">
+    <div class="brand-info">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h4>المؤسسة العامة للتدريب التقني والمهني</h4>
+        <span>ثقافية - ختام الأنشطة | 1448هـ</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button id="muteBtn" class="icon-btn" onclick="toggleMute()" title="كتم / تشغيل الصوت" aria-label="كتم أو تشغيل الصوت">
+        <svg id="soundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundOffIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- 1. شاشة البداية -->
+    <section id="startScreen" class="card">
+      <div class="hero-tag">
+        <span>✨ مسابقة تفاعلية متنوعة</span>
+      </div>
+
+      <h1 class="main-title">تحدي الإيموجي العشوائي 🎲</h1>
+      <p class="sub-desc">أدر عجلة الإيموجي العشوائي! كل إيموجي يطلع لك يحمل سؤالاً أو تحدياً بنقاط مختلفة</p>
+      <div class="gold-divider"></div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="num">12</span>
+          <span class="lbl">إيموجي وتحدي</span>
+        </div>
+        <div class="info-box">
+          <span class="num">10 - 20</span>
+          <span class="lbl">نقطة لكل سؤال</span>
+        </div>
+        <div class="info-box">
+          <span class="num">170</span>
+          <span class="lbl">الرصيد الأعلى</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <div class="settings-label">
+            <strong>مؤقت العد التنازلي (20 ثانية)</strong>
+            <small>يبدأ العد بعد ظهور السؤال لزيادة الحماس والتنافس</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="timerToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <strong>المؤثرات الصوتية</strong>
+            <small>أصوات سحب الإيموجي والتشجيع عند الإجابة</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="soundToggle" checked onchange="syncSoundToggle(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="startGame()">
+        <span>ابدأ التحدي</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 2. شاشة اللعب -->
+    <section id="gameScreen" class="card hidden">
+      <div class="game-top-bar">
+        <div class="progress-pill" id="progressText">سؤال 1 من 12</div>
+        <div class="score-pill">
+          <span class="star">★</span>
+          <span id="scoreText">النقاط: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <!-- صندوق الإيموجي العشوائي -->
+      <div class="spinner-card" id="spinnerCard">
+        <div class="spinner-title">🎰 صندوق الإيموجي العشوائي</div>
+        <div class="emoji-window" id="emojiDisplay">🎲</div>
+
+        <div id="landedMeta" class="landed-meta hidden">
+          <div class="badges-row">
+            <span class="cat-badge" id="categoryBadge">التصنيف</span>
+            <span class="pts-badge" id="pointsBadge">+10 نقاط</span>
+          </div>
+        </div>
+
+        <div id="spinActionArea">
+          <p id="spinHintText" style="margin:0 0 14px; font-size:15px; color:#CBD5E1; font-weight:600;">
+            اضغط الزر لسحب إيموجي عشوائي واكتشاف سؤالك!
+          </p>
+          <button id="spinBtn" class="primary-btn gold-btn" onclick="spinEmoji()">
+            <span>🎲 اسحب إيموجي عشوائي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- منطقة السؤال والخيارات -->
+      <div id="questionArea" class="question-area hidden">
+        <div id="timerWrapper" class="timer-row">
+          <div class="timer-bar-bg">
+            <div class="timer-bar-fill" id="timerBar"></div>
+          </div>
+          <div class="timer-pill" id="timerLabel">20 ث</div>
+        </div>
+
+        <div class="question-box">
+          <p class="question-text" id="questionText"></p>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- صندوق النتيجة والانتقال -->
+        <div id="feedbackPanel" class="feedback-panel hidden" aria-live="polite">
+          <div class="fb-header" id="fbHeader"></div>
+          <div class="fb-fact" id="fbFact"></div>
+          <button id="nextBtn" class="primary-btn" onclick="prepareNextTurn()">
+            <span id="nextBtnLabel">التالي ⬅️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شاشة النهاية -->
+    <section id="endScreen" class="card hidden">
+      <h1 class="main-title" style="font-size:34px;">انتهى التحدي! 🎉</h1>
+      <p class="sub-desc" style="margin-bottom:14px;">شكراً لمشاركتكم المميزة في ختام الأنشطة</p>
+      <div class="gold-divider"></div>
+
+      <div class="rank-pill" id="rankBadge">خبير التحديات الذهبي 🥇</div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="finalScoreVal">0 / 170</span>
+          <span class="stat-lbl">مجموع النقاط</span>
+        </div>
+        <div class="stat-box teal">
+          <span class="stat-val" id="finalCorrectVal">0 / 12</span>
+          <span class="stat-lbl">الإجابات الصحيحة</span>
+        </div>
+        <div class="stat-box gold">
+          <span class="stat-val" id="finalAccVal">0%</span>
+          <span class="stat-lbl">نسبة الدقة</span>
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="resetGame()">
+        <span>العب من جديد 🔄</span>
+      </button>
+
+      <div class="review-box">
+        <h3 class="review-title">سجل الإيموجيات والأسئلة (12)</h3>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // بنك الأسئلة الـ 12 المرتبطة بالإيموجي (مجموع النقاط = 170 نقطة)
+    const quizPool = [
+      {
+        id: 1,
+        emoji: "☕",
+        category: "القهوة والضيافة",
+        points: 10,
+        question: "ما هي الدلة التي يُصب منها القهوة العربية في المجالس؟",
+        options: ["المبهرة", "الملقمة", "الخمرة", "البغدادية"],
+        correctIndex: 0,
+        fact: "المبهرة هي الدلة الأخيرة التي تُصفّى فيها القهوة مع الهيل وتُقدّم للضيوف."
+      },
+      {
+        id: 2,
+        emoji: "🐪",
+        category: "البيئة والتراث",
+        points: 10,
+        question: "ماذا يُطلق على صوت الجمل؟",
+        options: ["الرغاء", "الصهيل", "الزئير", "الخوار"],
+        correctIndex: 0,
+        fact: "الرغاء هو صوت الإبل، بينما الصهيل للخيل، والخوار للبقر."
+      },
+      {
+        id: 3,
+        emoji: "🏔️",
+        category: "معالم المملكة",
+        points: 15,
+        question: "ما اسم الجبلين الشهيرين اللذين تقع بينهما مدينة حائل؟",
+        options: ["أجا وسلمى", "طويق والسروات", "أحد وثور", "النور والرحمة"],
+        correctIndex: 0,
+        fact: "تشتهر حائل بجبلَي أجا وسلمى اللذين ارتبطا بتاريخ المنطقة وأشعار العرب."
+      },
+      {
+        id: 4,
+        emoji: "💻",
+        category: "التقنية والمستقبل",
+        points: 15,
+        question: "ماذا تعني اختصاراً عبارة (CPU) في الحاسب الآلي؟",
+        options: ["وحدة المعالجة المركزية", "ذاكرة الوصول العشوائي", "بطاقة الرسوميات", "وحدة التخزين الصلبة"],
+        correctIndex: 0,
+        fact: "تُعد وحدة المعالجة المركزية (CPU) بمثابة العقل المدبر للحاسب الآلي."
+      },
+      {
+        id: 5,
+        emoji: "⚽",
+        category: "الرياضة",
+        points: 10,
+        question: "كم عدد لاعبي فريق كرة القدم الأساسيين داخل الملعب؟",
+        options: ["11 لاعباً", "10 لاعبين", "12 لاعباً", "9 لاعبين"],
+        correctIndex: 0,
+        fact: "يتكون كل فريق من 11 لاعباً أساسياً داخل المستطيل الأخضر بمن فيهم حارس المرمى."
+      },
+      {
+        id: 6,
+        emoji: "🌴",
+        category: "الزراعة والطبيعة",
+        points: 10,
+        question: "أي مدينة سعودية تشتهر بأكبر واحة نخيل طبيعية في العالم؟",
+        options: ["الأحساء", "القصيم", "المدينة المنورة", "الخرج"],
+        correctIndex: 0,
+        fact: "تضم واحة الأحساء أكثر من 2.5 مليون نخلة وهي مسجلة في قائمة التراث العالمي باليونسكو."
+      },
+      {
+        id: 7,
+        emoji: "🧭",
+        category: "العلوم والجغرافيا",
+        points: 15,
+        question: "ما هو أكبر محيط في العالم من حيث المساحة؟",
+        options: ["المحيط الهادئ", "المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد"],
+        correctIndex: 0,
+        fact: "يغطي المحيط الهادئ نحو ثلث مساحة سطح الكرة الأرضية."
+      },
+      {
+        id: 8,
+        emoji: "📜",
+        category: "اللغة والأدب",
+        points: 15,
+        question: "من هو الشاعر العربي الجاهلي الذي ضُرب به المثل في الكرم؟",
+        options: ["حاتم الطائي", "عنترة بن شداد", "امرؤ القيس", "زهير بن أبي سلمى"],
+        correctIndex: 0,
+        fact: "عاش حاتم الطائي في منطقة حائل وأصبح اسمه رمزاً خالداً للجود والكرم العربي."
+      },
+      {
+        id: 9,
+        emoji: "🚀",
+        category: "الفضاء",
+        points: 15,
+        question: "ما هو أقرب كوكب إلى الشمس في مجموعتنا الشمسية؟",
+        options: ["عطارد", "الزهرة", "المريخ", "الأرض"],
+        correctIndex: 0,
+        fact: "عطارد هو أصغر كواكب المجموعة الشمسية وأقربها للشمس."
+      },
+      {
+        id: 10,
+        emoji: "🎯",
+        category: "إيموجي الحظ المضاعف!",
+        points: 20,
+        question: "كم عدد ألوان قوس قزح (الطيف المرئي)؟",
+        options: ["7 ألوان", "6 ألوان", "8 ألوان", "5 ألوان"],
+        correctIndex: 0,
+        fact: "ألوان الطيف السبعة هي: الأحمر، البرتقالي، الأصفر، الأخضر، الأزرق، النيلي، والبنفسجي."
+      },
+      {
+        id: 11,
+        emoji: "🛡️",
+        category: "التاريخ الوطني",
+        points: 15,
+        question: "في أي عام هجري تم توحيد المملكة العربية السعودية؟",
+        options: ["1351هـ", "1319هـ", "1344هـ", "1373هـ"],
+        correctIndex: 0,
+        fact: "صدر الأمر الملكي بتوحيد البلاد تحت اسم المملكة العربية السعودية في عام 1351هـ (1932م)."
+      },
+      {
+        id: 12,
+        emoji: "🏆",
+        category: "سؤال الختام الذهبي",
+        points: 20,
+        question: "ما هي الرؤية الطموحة التي تقود التحول والتنمية في المملكة؟",
+        options: ["رؤية السعودية 2030", "رؤية 2020", "مبادرة المستقبل", "برنامج التحول فقط"],
+        correctIndex: 0,
+        fact: "ترتكز رؤية السعودية 2030 على مجتمع حيوي، واقتصاد مزدهر، ووطن طموح."
+      }
+    ];
+
+    const optionLetters = ["أ", "ب", "ج", "د"];
+    const decoyEmojis = ["☕", "🐪", "🏔️", "💻", "⚽", "🌴", "🧭", "📜", "🚀", "🎯", "🛡️", "🏆", "⭐", "🎲", "💡", "🇸🇦"];
+
+    // متغيرات الحالة
+    let remainingPool = [];
+    let currentItem = null;
+    let turnCount = 0;
+    let totalScore = 0;
+    let isSpinning = false;
+    let isAnswered = false;
+    let useTimer = true;
+    let isMuted = false;
+    let timerInterval = null;
+    const TURN_SECONDS = 20;
+    let historyLog = [];
+    let audioCtx = null;
+
+    // محرك الصوت Web Audio API
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playTickSound(pitch = 620) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.055);
+    }
+
+    function playMelody(notes, durations, type = "triangle", volume = 0.16) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      let startTime = audioCtx.currentTime;
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(volume, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + durations[i]);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + durations[i]);
+        startTime += durations[i] * 0.85;
+      });
+    }
+
+    function playLandSound() {
+      playMelody([587.33, 880], [0.09, 0.22], "sine", 0.15);
+    }
+
+    function playSuccessSound() {
+      playMelody([523.25, 659.25, 783.99, 1046.5], [0.1, 0.1, 0.1, 0.28], "triangle", 0.17);
+    }
+
+    function playFailSound() {
+      playMelody([270, 200], [0.16, 0.28], "sawtooth", 0.11);
+    }
+
+    function syncSoundToggle(enabled) {
+      isMuted = !enabled;
+      updateMuteIcons();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const startSoundCheck = document.getElementById("soundToggle");
+      if (startSoundCheck) startSoundCheck.checked = !isMuted;
+      updateMuteIcons();
+    }
+
+    function updateMuteIcons() {
+      document.getElementById("soundOnIcon").classList.toggle("hidden", isMuted);
+      document.getElementById("soundOffIcon").classList.toggle("hidden", !isMuted);
+    }
+
+    // التنقل بين الشاشات
+    function switchScreen(screenId) {
+      ["startScreen", "gameScreen", "endScreen"].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove("hidden");
+          el.style.animation = "none";
+          el.offsetHeight;
+          el.style.animation = "";
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+    }
+
+    function startGame() {
+      initAudio();
+      useTimer = document.getElementById("timerToggle").checked;
+      isMuted = !document.getElementById("soundToggle").checked;
+      updateMuteIcons();
+
+      remainingPool = [...quizPool];
+      turnCount = 0;
+      totalScore = 0;
+      historyLog = [];
+      isSpinning = false;
+      isAnswered = false;
+
+      updateScoreUI();
+      switchScreen("gameScreen");
+      setupSpinState();
+    }
+
+    function updateScoreUI() {
+      document.getElementById("scoreText").innerText = `النقاط: ${totalScore}`;
+    }
+
+    // تجهيز واجهة سحب الإيموجي للدور الجديد
+    function setupSpinState() {
+      clearInterval(timerInterval);
+      isSpinning = false;
+      isAnswered = false;
+      currentItem = null;
+
+      const currentNumber = turnCount + 1;
+      document.getElementById("progressText").innerText = `سؤال ${currentNumber} من ${quizPool.length}`;
+      document.getElementById("progressBar").style.width = `${(turnCount / quizPool.length) * 100}%`;
+
+      const spinnerCard = document.getElementById("spinnerCard");
+      spinnerCard.classList.remove("compact");
+
+      const emojiDisplay = document.getElementById("emojiDisplay");
+      emojiDisplay.className = "emoji-window";
+      emojiDisplay.innerText = "🎲";
+
+      document.getElementById("landedMeta").classList.add("hidden");
+      document.getElementById("spinActionArea").classList.remove("hidden");
+      document.getElementById("spinHintText").innerText = `المتبقي ${remainingPool.length} إيموجيات في الصندوق — اضغط للسحب!`;
+
+      const spinBtn = document.getElementById("spinBtn");
+      spinBtn.disabled = false;
+
+      document.getElementById("questionArea").classList.add("hidden");
+      document.getElementById("feedbackPanel").classList.add("hidden");
+    }
+
+    // تشغيل حركة السحب العشوائي للإيموجي
+    function spinEmoji() {
+      if (isSpinning || remainingPool.length === 0) return;
+      initAudio();
+      isSpinning = true;
+
+      const spinBtn = document.getElementById("spinBtn");
+      spinBtn.disabled = true;
+
+      const emojiDisplay = document.getElementById("emojiDisplay");
+      emojiDisplay.classList.add("spinning");
+
+      // اختيار العنصر الفائز عشوائياً من القائمة المتبقية
+      const randomIndex = Math.floor(Math.random() * remainingPool.length);
+      const chosen = remainingPool.splice(randomIndex, 1)[0];
+      currentItem = chosen;
+
+      let ticks = 0;
+      const maxTicks = 18;
+      let delay = 55;
+
+      function runTick() {
+        ticks++;
+        if (ticks < maxTicks) {
+          const randomDecoy = decoyEmojis[Math.floor(Math.random() * decoyEmojis.length)];
+          emojiDisplay.innerText = randomDecoy;
+          playTickSound(520 + ticks * 18);
+          delay += 12; // تباطؤ تدريجي مشوق
+          setTimeout(runTick, delay);
+        } else {
+          // التوقف على الإيموجي المختار
+          emojiDisplay.classList.remove("spinning");
+          emojiDisplay.classList.add("landed");
+          emojiDisplay.innerText = chosen.emoji;
+          playLandSound();
+
+          setTimeout(() => {
+            revealQuestionForEmoji(chosen);
+          }, 420);
+        }
+      }
+
+      runTick();
+    }
+
+    // عرض السؤال والخيارات بعد استقرار الإيموجي
+    function revealQuestionForEmoji(item) {
+      isSpinning = false;
+      turnCount++;
+
+      const spinnerCard = document.getElementById("spinnerCard");
+      spinnerCard.classList.add("compact");
+
+      document.getElementById("spinActionArea").classList.add("hidden");
+      document.getElementById("landedMeta").classList.remove("hidden");
+
+      document.getElementById("categoryBadge").innerText = item.category;
+      const ptsBadge = document.getElementById("pointsBadge");
+      ptsBadge.innerText = `+${item.points} نقطة`;
+      ptsBadge.className = item.points >= 20 ? "pts-badge bonus" : "pts-badge";
+
+      document.getElementById("questionText").innerText = item.question;
+
+      // خلط ترتيب الخيارات مع تتبع الإجابة الصحيحة
+      const mappedOptions = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.correctIndex
+      }));
+      for (let i = mappedOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mappedOptions[i], mappedOptions[j]] = [mappedOptions[j], mappedOptions[i]];
+      }
+
+      const optionsGrid = document.getElementById("optionsGrid");
+      optionsGrid.innerHTML = "";
+
+      mappedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.dataset.correct = opt.isCorrect ? "true" : "false";
+        btn.innerHTML = `
+          <span class="opt-letter">${optionLetters[idx]}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => handleOptionSelect(btn, opt.isCorrect, opt.text, mappedOptions);
+        optionsGrid.appendChild(btn);
+      });
+
+      const qArea = document.getElementById("questionArea");
+      qArea.classList.remove("hidden");
+
+      const timerWrapper = document.getElementById("timerWrapper");
+      if (useTimer) {
+        timerWrapper.classList.remove("hidden");
+        startTurnTimer(mappedOptions);
+      } else {
+        timerWrapper.classList.add("hidden");
+      }
+    }
+
+    function startTurnTimer(mappedOptions) {
+      clearInterval(timerInterval);
+      const timerBar = document.getElementById("timerBar");
+      const timerLabel = document.getElementById("timerLabel");
+
+      timerBar.style.width = "100%";
+      timerBar.style.backgroundColor = "var(--teal)";
+      timerLabel.innerText = `${TURN_SECONDS} ث`;
+      timerLabel.classList.remove("danger");
+
+      const startTime = Date.now();
+      timerInterval = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        const left = Math.max(0, TURN_SECONDS - elapsed);
+        const pct = (left / TURN_SECONDS) * 100;
+
+        timerBar.style.width = `${pct}%`;
+        const secCeil = Math.ceil(left);
+        timerLabel.innerText = `${secCeil} ث`;
+
+        if (secCeil <= 5) {
+          timerBar.style.backgroundColor = "var(--red)";
+          timerLabel.classList.add("danger");
+        }
+
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          handleTimeExpired(mappedOptions);
+        }
+      }, 100);
+    }
+
+    function handleTimeExpired(mappedOptions) {
+      if (isAnswered) return;
+      isAnswered = true;
+
+      const allBtns = document.querySelectorAll("#optionsGrid .opt-btn");
+      let correctText = "";
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.correct === "true") {
+          btn.classList.add("correct-ans");
+          correctText = btn.querySelector("span:last-child").innerText;
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      playFailSound();
+      historyLog.push({
+        emoji: currentItem.emoji,
+        category: currentItem.category,
+        question: currentItem.question,
+        points: currentItem.points,
+        earned: 0,
+        isCorrect: false,
+        userChoice: "انتهى الوقت",
+        correctChoice: correctText
+      });
+
+      showFeedbackPanel(false, "⏰ انتهى الوقت!", currentItem.fact);
+    }
+
+    function handleOptionSelect(selectedBtn, isCorrect, chosenText, mappedOptions) {
+      if (isAnswered) return;
+      isAnswered = true;
+      clearInterval(timerInterval);
+
+      const allBtns = document.querySelectorAll("#optionsGrid .opt-btn");
+      let correctText = "";
+
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        const btnIsCorrect = btn.dataset.correct === "true";
+        if (btnIsCorrect) {
+          btn.classList.add("correct-ans");
+          correctText = btn.querySelector("span:last-child").innerText;
+        } else if (btn === selectedBtn && !isCorrect) {
+          btn.classList.add("wrong-ans");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      let earned = 0;
+      if (isCorrect) {
+        earned = currentItem.points;
+        totalScore += earned;
+        updateScoreUI();
+        playSuccessSound();
+        showFeedbackPanel(true, `✅ إجابة صحيحة! +${earned} نقطة`, currentItem.fact);
+      } else {
+        playFailSound();
+        showFeedbackPanel(false, `❌ إجابة غير صحيحة! الإجابة: ${correctText}`, currentItem.fact);
+      }
+
+      historyLog.push({
+        emoji: currentItem.emoji,
+        category: currentItem.category,
+        question: currentItem.question,
+        points: currentItem.points,
+        earned,
+        isCorrect,
+        userChoice: chosenText,
+        correctChoice: correctText
+      });
+    }
+
+    function showFeedbackPanel(isCorrect, title, fact) {
+      const panel = document.getElementById("feedbackPanel");
+      panel.className = `feedback-panel ${isCorrect ? "is-correct" : "is-wrong"}`;
+      document.getElementById("fbHeader").innerText = title;
+      document.getElementById("fbFact").innerText = fact;
+
+      const nextLabel = document.getElementById("nextBtnLabel");
+      nextLabel.innerText = remainingPool.length === 0 ? "عرض النتيجة النهائية 🏆" : "التالي ⬅️";
+      panel.classList.remove("hidden");
+    }
+
+    function prepareNextTurn() {
+      if (remainingPool.length === 0) {
+        document.getElementById("progressBar").style.width = "100%";
+        finishGame();
+      } else {
+        setupSpinState();
+      }
+    }
+
+    function finishGame() {
+      const maxScore = quizPool.reduce((acc, q) => acc + q.points, 0);
+      const correctCount = historyLog.filter(h => h.isCorrect).length;
+      const accuracy = Math.round((correctCount / quizPool.length) * 100);
+
+      document.getElementById("finalScoreVal").innerText = `${totalScore} / ${maxScore}`;
+      document.getElementById("finalCorrectVal").innerText = `${correctCount} / ${quizPool.length}`;
+      document.getElementById("finalAccVal").innerText = `${accuracy}%`;
+
+      const rankBadge = document.getElementById("rankBadge");
+      if (accuracy >= 80) {
+        rankBadge.innerText = "خبير التحديات الذهبي 🥇";
+        launchConfetti();
+      } else if (accuracy >= 55) {
+        rankBadge.innerText = "منافس متألق 🥈";
+        launchConfetti();
+      } else {
+        rankBadge.innerText = "مشارك مميز 🥉";
+      }
+
+      playSuccessSound();
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      historyLog.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = `review-item ${item.isCorrect ? "" : "wrong"}`;
+        row.innerHTML = `
+          <div class="review-emoji">${item.emoji}</div>
+          <div class="review-content">
+            <div class="review-q">${idx + 1}. ${item.question}</div>
+            <div class="review-ans">إجابتك: <strong>${item.userChoice}</strong> &bull; الصحيحة: <strong>${item.correctChoice}</strong></div>
+          </div>
+          <div class="review-pts ${item.isCorrect ? "win" : "loss"}">
+            ${item.isCorrect ? `+${item.earned} نقطة` : "0 نقطة"}
+          </div>
+        `;
+        reviewList.appendChild(row);
+      });
+
+      switchScreen("endScreen");
+    }
+
+    function resetGame() {
+      clearInterval(timerInterval);
+      stopConfetti();
+      switchScreen("startScreen");
+    }
+
+    // تأثير قصاصات الاحتفال (Confetti)
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#00918A", "#C9A227", "#0F2340", "#D64545", "#F59E0B"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      let frames = 0;
+      function draw() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frames < 240) {
+          confettiAnimId = requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    window.addEventListener("resize", () => {
+      const canvas = document.getElementById("confettiCanvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
